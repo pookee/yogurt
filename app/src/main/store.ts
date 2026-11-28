@@ -55,6 +55,11 @@ export type Segment = { id: number; meetingId: string; track: 'me' | 'them'; sta
   echoConfident?: boolean
   /** Shared display-only palette index, supplied by the transcript bridge. */
   speakerColor?: number }
+/**
+ * A correction of one line. speaker: 'me' for the person using Yogurt, a name for anyone else (in the room or on the
+ * call), null for the call's unnamed side; left out, it stays. remove: the line goes.
+ */
+export type SegmentEdit = { id: number; text?: string; speaker?: string | null; remove?: boolean }
 export type Notes = { mine: string; enhanced: string | null; edited: boolean }
 
 const toMeeting = (r: Row): Meeting => ({
@@ -559,7 +564,7 @@ export class Store {
     if (!row) return []
     const previous = JSON.parse(String(row.speaker_order)) as string[]
     const names = arriving && previous.length ? [arriving] : (this.db.prepare(
-      "SELECT speaker FROM segments WHERE meeting_id = ? AND track = 'them' AND speaker IS NOT NULL GROUP BY speaker ORDER BY MIN(start_ms), MIN(id)"
+      "SELECT speaker FROM segments WHERE meeting_id = ? AND speaker IS NOT NULL AND speaker <> 'me' GROUP BY speaker ORDER BY MIN(start_ms), MIN(id)"
     ).all(meetingId) as Row[]).map(r => String(r.speaker))
     const next = speakerOrder(previous, [...names, arriving].map(speakerName))
     if (next.length !== previous.length) {
@@ -582,6 +587,33 @@ export class Store {
       }
       this.db.exec('COMMIT')
     } catch (e) { this.db.exec('ROLLBACK'); throw e }
+  }
+  /**
+   * The person corrects the transcript: a line's words, who said it, or the line gone. All or nothing; lines of another
+   * meeting are left alone. Search follows (the triggers), and the library reads the meeting again. Gives how many lines changed.
+   */
+  editSegments(meetingId: string, edits: SegmentEdit[]): number {
+    const get = this.db.prepare('SELECT id, text, speaker FROM segments WHERE id = ? AND meeting_id = ?')
+    const setText = this.db.prepare('UPDATE segments SET text = ? WHERE id = ?'), setSpeaker = this.db.prepare('UPDATE segments SET speaker = ? WHERE id = ?')
+    const remove = this.db.prepare('DELETE FROM segments WHERE id = ?')
+    let changed = 0
+    this.db.exec('BEGIN')
+    try {
+      for (const e of edits) {
+        const r = get.get(e.id, meetingId) as Row | undefined
+        if (!r) continue
+        if (e.remove) { remove.run(e.id); changed++; continue }
+        const text = e.text !== undefined && e.text !== String(r.text), speaker = e.speaker !== undefined && e.speaker !== (r.speaker ?? null)
+        if (text) setText.run(e.text!, e.id)
+        if (speaker) setSpeaker.run(e.speaker ?? null, e.id)
+        if (text || speaker) changed++
+      }
+      // the same line count and length can hide new words, so the library reads it again whatever changed
+      if (changed) this.db.prepare("UPDATE library_sources SET signature='' WHERE meeting_id=?").run(meetingId)
+      this.db.exec('COMMIT')
+    } catch (e) { this.db.exec('ROLLBACK'); throw e }
+    if (changed) this.speakerOrder(meetingId)
+    return changed
   }
   /** The person wants the hidden lines back: all of a meeting's, or the ones given */
   showSegments(meetingId: string, ids?: number[]) {

@@ -821,5 +821,22 @@
   "Saving {done} of {total}…": "Gemmer {done} af {total}…",
   "Earlier meetings saved.": "Tidligere møder er gemt.",
   "Choose a folder for your meetings": "Vælg en mappe til dine møder",
-  "Choose": "Vælg"
+  "Choose": "Vælg",
+  "Correct the transcript": "Ret transskriptionen",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Vælg, hvem der sagde hver linje, ret ordene, eller fjern en linje. Resuméet forbliver, som det er, indtil du laver det igen.",
+  "Save {count} changes": {
+    "one": "Gem {count} ændring",
+    "other": "Gem {count} ændringer"
+  },
+  "Done": "Færdig",
+  "Their name": "Personens navn",
+  "Who said this, at {time}": "Hvem sagde dette, ved {time}",
+  "What was said at {time}": "Hvad der blev sagt ved {time}",
+  "Someone else…": "En anden…",
+  "Keep this line": "Behold denne linje",
+  "Remove this line": "Fjern denne linje",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Nogle ændringer kunne ikke gemmes, så ingen blev gemt. Tjek, at hvert navn er kort.",
+  "This meeting is gone.": "Dette møde findes ikke længere.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Transskriptionen kan ikke rettes, mens Yogurt stadig skriver den.",
+  "Couldn't save the transcript. Try again.": "Transskriptionen kunne ikke gemmes. Prøv igen."
 }

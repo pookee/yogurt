@@ -98,7 +98,8 @@ import { askSources } from './companion/handlers'
 import { hookCompanion } from './companion/ipc'
 import { companionWanted } from './companion/gate'
 import { copyFile, mkdir, rename } from 'node:fs/promises'
-import type { NoteSaveResult, StartResult } from '../shared/types'
+import type { NoteSaveResult, StartResult, TranscriptEditResult } from '../shared/types'
+import { cleanEdits, editBlock } from './transcriptEdits'
 
 // the transcript's player streams each meeting's audio from here; seeking needs stream support (before ready)
 protocol.registerSchemesAsPrivileged([{ scheme: AUDIO_SCHEME, privileges: { standard: true, secure: true, stream: true } }])
@@ -719,6 +720,24 @@ app.whenReady().then(() => {
     sendWidgetTranscript('transcript:speakers', id)
     notes.refresh(id)
   })
+  // the person corrects the transcript (its words, who said what, lines gone): the transcript, the widget, search and
+  // the library follow; the notes stay as they are until the person writes them again
+  const editTranscript = (id: string, raw: unknown): TranscriptEditResult => {
+    const block = editBlock(store.meeting(id))
+    if (block) return block
+    const edits = cleanEdits(raw, [me(), macName()])
+    if (!edits) return 'invalid'
+    if (!store.editSegments(id, edits)) return 'saved'
+    void indexer.schedule()
+    win?.webContents.send('transcript:replaced', id)
+    sendWidgetTranscript('transcript:speakers', id)
+    win?.webContents.send('meetings:changed')
+    return 'saved'
+  }
+  ipcMain.handle('transcript:edit', (e, id: unknown, edits: unknown) => {
+    if (e.sender !== win?.webContents || !isId(id)) return 'invalid'
+    return editTranscript(id, edits)
+  })
   // each meeting's audio lives in its own folder; a crash keeps what was recorded up to the last 5 s flush
   hookCapture({ dirOf: (id) => join(userDataDir(), 'meetings', id), onStart: onMeetingStart, onStop: onMeetingStop, speech: (id) => speechLocaleFor(id),
     mic: () => loadSettings(settingsFile).mic ?? null,
@@ -970,6 +989,7 @@ app.whenReady().then(() => {
       restore: (id) => restoreMeeting(id),
       setMyNotes: (id, md) => noteSaved(id, notes.replace(id, 'mine', md)),
       setSummary: (id, md) => noteSaved(id, notes.replace(id, 'enhanced', md)),
+      editTranscript: (id, edits) => editTranscript(id, edits),
       rewriteSummary: (id, instruction) => (['waiting', 'writing'].includes(notes.view(id).status) || !writeAgain(id, instruction) ? 'busy' : 'queued'),
       notesReady: () => !!setup.notesPath(),
       startRecording: (o) => recordingControls?.start(o) ?? Promise.resolve({ error: 'failed' as const }),

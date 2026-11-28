@@ -809,5 +809,22 @@
   "Saving {done} of {total}…": "Mentés: {done}/{total}…",
   "Earlier meetings saved.": "A korábbi megbeszélések mentve.",
   "Choose a folder for your meetings": "Válassz mappát a megbeszéléseidnek",
-  "Choose": "Kiválasztás"
+  "Choose": "Kiválasztás",
+  "Correct the transcript": "Átirat javítása",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Válaszd ki minden sornál, ki mondta, javítsd a szavakat, vagy távolíts el egy sort. Az összefoglaló nem változik, amíg újra el nem készíted.",
+  "Save {count} changes": {
+    "one": "{count} módosítás mentése",
+    "other": "{count} módosítás mentése"
+  },
+  "Done": "Kész",
+  "Their name": "A személy neve",
+  "Who said this, at {time}": "Ki mondta ezt, időpont: {time}",
+  "What was said at {time}": "Elhangzott szöveg, időpont: {time}",
+  "Someone else…": "Valaki más…",
+  "Keep this line": "Sor megtartása",
+  "Remove this line": "Sor eltávolítása",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Néhány módosítást nem sikerült menteni, ezért egyik sem lett elmentve. Ellenőrizd, hogy minden név rövid-e.",
+  "This meeting is gone.": "Ez a megbeszélés már nem létezik.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Az átirat nem javítható, amíg a Yogurt még írja.",
+  "Couldn't save the transcript. Try again.": "Nem sikerült menteni az átiratot. Próbáld újra."
 }

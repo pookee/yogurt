@@ -779,5 +779,19 @@
   "Saving {done} of {total}…": "{total}개 중 {done}개 저장 중…",
   "Earlier meetings saved.": "이전 회의를 저장했어요.",
   "Choose a folder for your meetings": "회의를 저장할 폴더를 고르세요",
-  "Choose": "선택"
+  "Choose": "선택",
+  "Correct the transcript": "녹취록 수정",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "각 줄을 누가 말했는지 고르고, 단어를 고치거나 줄을 삭제하세요. 요약은 다시 만들 때까지 그대로 유지돼요.",
+  "Save {count} changes": "변경 사항 {count}개 저장",
+  "Done": "완료",
+  "Their name": "말한 사람 이름",
+  "Who said this, at {time}": "{time}에 말한 사람",
+  "What was said at {time}": "{time}에 말한 내용",
+  "Someone else…": "다른 사람…",
+  "Keep this line": "이 줄 유지",
+  "Remove this line": "이 줄 삭제",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "일부 변경 사항을 저장하지 못해 아무것도 저장되지 않았어요. 이름이 모두 짧은지 확인하세요.",
+  "This meeting is gone.": "이 회의는 더 이상 없어요.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Yogurt가 아직 작성 중이라 녹취록을 수정할 수 없어요.",
+  "Couldn't save the transcript. Try again.": "녹취록을 저장하지 못했어요. 다시 시도하세요."
 }

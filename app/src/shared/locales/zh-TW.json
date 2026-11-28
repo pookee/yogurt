@@ -779,5 +779,19 @@
   "Saving {done} of {total}…": "正在儲存 {done}/{total}…",
   "Earlier meetings saved.": "以前的會議已儲存。",
   "Choose a folder for your meetings": "為你的會議選擇一個資料夾",
-  "Choose": "選擇"
+  "Choose": "選擇",
+  "Correct the transcript": "修正逐字稿",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "選擇每一行是誰說的、修正文字，或移除某一行。在你重新產生之前，摘要會維持原樣。",
+  "Save {count} changes": "儲存 {count} 項變更",
+  "Done": "完成",
+  "Their name": "說話者姓名",
+  "Who said this, at {time}": "{time} 時是誰說的",
+  "What was said at {time}": "{time} 時說的內容",
+  "Someone else…": "其他人…",
+  "Keep this line": "保留這一行",
+  "Remove this line": "移除這一行",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "部分變更無法儲存，因此所有變更都未儲存。請檢查每個姓名是否夠短。",
+  "This meeting is gone.": "這場會議已不存在。",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Yogurt 仍在撰寫逐字稿，暫時無法修正。",
+  "Couldn't save the transcript. Try again.": "無法儲存逐字稿。請再試一次。"
 }

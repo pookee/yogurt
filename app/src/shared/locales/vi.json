@@ -779,5 +779,19 @@
   "Saving {done} of {total}…": "Đang lưu {done}/{total}…",
   "Earlier meetings saved.": "Đã lưu các cuộc họp trước đây.",
   "Choose a folder for your meetings": "Chọn thư mục cho các cuộc họp của bạn",
-  "Choose": "Chọn"
+  "Choose": "Chọn",
+  "Correct the transcript": "Sửa bản chép lời",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Chọn người đã nói từng dòng, sửa từ ngữ hoặc gỡ bỏ một dòng. Tóm tắt sẽ giữ nguyên cho đến khi bạn tạo lại.",
+  "Save {count} changes": "Lưu {count} thay đổi",
+  "Done": "Xong",
+  "Their name": "Tên người nói",
+  "Who said this, at {time}": "Ai đã nói câu này, lúc {time}",
+  "What was said at {time}": "Nội dung được nói lúc {time}",
+  "Someone else…": "Người khác…",
+  "Keep this line": "Giữ dòng này",
+  "Remove this line": "Gỡ bỏ dòng này",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Không thể lưu một số thay đổi nên chưa lưu thay đổi nào. Hãy kiểm tra để mỗi tên đều ngắn.",
+  "This meeting is gone.": "Cuộc họp này không còn nữa.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Không thể sửa bản chép lời khi Yogurt vẫn đang viết.",
+  "Couldn't save the transcript. Try again.": "Không thể lưu bản chép lời. Hãy thử lại."
 }

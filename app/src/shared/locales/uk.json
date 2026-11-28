@@ -849,5 +849,24 @@
   "Saving {done} of {total}…": "Збереження: {done} з {total}…",
   "Earlier meetings saved.": "Попередні зустрічі збережено.",
   "Choose a folder for your meetings": "Виберіть папку для зустрічей",
-  "Choose": "Вибрати"
+  "Choose": "Вибрати",
+  "Correct the transcript": "Виправити розшифровку",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Для кожного рядка виберіть, хто його сказав, виправте слова або вилучіть рядок. Підсумок залишиться як є, доки ви не створите його заново.",
+  "Save {count} changes": {
+    "one": "Зберегти {count} зміну",
+    "few": "Зберегти {count} зміни",
+    "many": "Зберегти {count} змін",
+    "other": "Зберегти {count} зміни"
+  },
+  "Done": "Готово",
+  "Their name": "Ім’я мовця",
+  "Who said this, at {time}": "Хто це сказав о {time}",
+  "What was said at {time}": "Що було сказано о {time}",
+  "Someone else…": "Хтось інший…",
+  "Keep this line": "Залишити цей рядок",
+  "Remove this line": "Вилучити цей рядок",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Деякі зміни не вдалося зберегти, тому не збережено жодної. Перевірте, що кожне ім’я коротке.",
+  "This meeting is gone.": "Цієї зустрічі більше немає.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Розшифровку не можна виправити, доки Yogurt ще її пише.",
+  "Couldn't save the transcript. Try again.": "Не вдалося зберегти розшифровку. Спробуйте ще раз."
 }

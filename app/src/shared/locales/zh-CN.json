@@ -779,5 +779,19 @@
   "Saving {done} of {total}…": "正在保存 {done}/{total}…",
   "Earlier meetings saved.": "以前的会议已保存。",
   "Choose a folder for your meetings": "为你的会议选择一个文件夹",
-  "Choose": "选择"
+  "Choose": "选择",
+  "Correct the transcript": "更正文字记录",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "选择每一行是谁说的，修改文字，或移除某一行。在你重新生成之前，摘要会保持不变。",
+  "Save {count} changes": "保存 {count} 处更改",
+  "Done": "完成",
+  "Their name": "说话人姓名",
+  "Who said this, at {time}": "{time} 时是谁说的",
+  "What was said at {time}": "{time} 时说的内容",
+  "Someone else…": "其他人…",
+  "Keep this line": "保留这一行",
+  "Remove this line": "移除这一行",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "部分更改无法保存，因此所有更改都未保存。请检查每个姓名是否足够短。",
+  "This meeting is gone.": "此会议已不存在。",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Yogurt 仍在写入文字记录，暂时无法更正。",
+  "Couldn't save the transcript. Try again.": "无法保存文字记录。请重试。"
 }

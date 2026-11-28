@@ -877,5 +877,26 @@
   "Saving {done} of {total}…": "جارٍ الحفظ: {done} من {total}…",
   "Earlier meetings saved.": "تم حفظ الاجتماعات السابقة.",
   "Choose a folder for your meetings": "اختر مجلدًا لاجتماعاتك",
-  "Choose": "اختيار"
+  "Choose": "اختيار",
+  "Correct the transcript": "تصحيح النص",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "اختر من قال كل سطر، أو صحّح الكلمات، أو أزل سطرًا. يبقى الملخص كما هو حتى تعيد إنشاءه.",
+  "Save {count} changes": {
+    "zero": "حفظ {count} تغيير",
+    "one": "حفظ تغيير واحد",
+    "two": "حفظ تغييرين",
+    "few": "حفظ {count} تغييرات",
+    "many": "حفظ {count} تغييرًا",
+    "other": "حفظ {count} تغيير"
+  },
+  "Done": "تم",
+  "Their name": "اسم المتحدث",
+  "Who said this, at {time}": "من قال هذا، عند {time}",
+  "What was said at {time}": "ما قيل عند {time}",
+  "Someone else…": "شخص آخر…",
+  "Keep this line": "الاحتفاظ بهذا السطر",
+  "Remove this line": "إزالة هذا السطر",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "تعذّر حفظ بعض التغييرات، لذا لم يُحفظ أي منها. تأكد من أن كل اسم قصير.",
+  "This meeting is gone.": "لم يعد هذا الاجتماع موجودًا.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "لا يمكن تصحيح النص بينما لا يزال Yogurt يكتبه.",
+  "Couldn't save the transcript. Try again.": "تعذّر حفظ النص. حاول مرة أخرى."
 }

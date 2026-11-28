@@ -821,5 +821,22 @@
   "Saving {done} of {total}…": "Lagrer {done} av {total} …",
   "Earlier meetings saved.": "Tidligere møter er lagret.",
   "Choose a folder for your meetings": "Velg en mappe for møtene dine",
-  "Choose": "Velg"
+  "Choose": "Velg",
+  "Correct the transcript": "Rett transkripsjonen",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Velg hvem som sa hver linje, rett ordene eller fjern en linje. Sammendraget forblir som det er til du lager det på nytt.",
+  "Save {count} changes": {
+    "one": "Lagre {count} endring",
+    "other": "Lagre {count} endringer"
+  },
+  "Done": "Ferdig",
+  "Their name": "Personens navn",
+  "Who said this, at {time}": "Hvem som sa dette, ved {time}",
+  "What was said at {time}": "Hva som ble sagt ved {time}",
+  "Someone else…": "Noen andre…",
+  "Keep this line": "Behold denne linjen",
+  "Remove this line": "Fjern denne linjen",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Noen endringer kunne ikke lagres, så ingen ble lagret. Sjekk at hvert navn er kort.",
+  "This meeting is gone.": "Dette møtet finnes ikke lenger.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Transkripsjonen kan ikke rettes mens Yogurt fortsatt skriver den.",
+  "Couldn't save the transcript. Try again.": "Kunne ikke lagre transkripsjonen. Prøv igjen."
 }

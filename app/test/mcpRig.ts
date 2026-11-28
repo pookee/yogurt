@@ -5,6 +5,7 @@ import { afterEach } from 'vitest'
 import { openStore, type Store } from '../src/main/store'
 import { createMcp, type Mcp, type McpApp } from '../src/main/mcp/server'
 import type { CalEvent } from '../src/main/calendar'
+import { cleanEdits, editBlock } from '../src/main/transcriptEdits'
 
 /** A made-up Yogurt for the MCP tests: a real store with two meetings, and the app's actions recorded as calls. */
 const dirs: string[] = []
@@ -55,6 +56,15 @@ export function setup(o: { enabled?: boolean; changes?: boolean; platform?: stri
     setMyNotes: rec('setMyNotes', (id: string, md: string) => { store.setNotes(id, { mine: md }); return 'saved' as const }),
     setSummary: rec('setSummary', (id: string, md: string) => { store.setNotes(id, { enhanced: md, edited: true }); return 'saved' as const }),
     rewriteSummary: rec('rewriteSummary', () => 'queued' as const),
+    // as index.ts does it: checked, then saved all or nothing
+    editTranscript: rec('editTranscript', (id: string, raw: unknown) => {
+      const block = editBlock(store.meeting(id))
+      if (block) return block
+      const edits = cleanEdits(raw, ['Sam Rivera'])
+      if (!edits) return 'invalid' as const
+      store.editSegments(id, edits)
+      return 'saved' as const
+    }),
     notesReady: () => true,
     startRecording: rec('startRecording', async (s: { title?: string }) => {
       recording = store.createMeeting({ ...base, state: 'recording', title: s.title ?? 'Meeting', startedAt: Date.now(), attendees: [] })

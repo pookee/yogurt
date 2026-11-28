@@ -440,7 +440,7 @@ it('persists speaker order across reopening and late attribution, including hidd
   const m = first.createMeeting({ ...base, startedAt: 1 })
   first.addSegments([
     { meetingId: m.id, track: 'them', startMs: 0, endMs: 1, text: 'Unknown', speaker: null },
-    { meetingId: m.id, track: 'me', startMs: 1, endMs: 2, text: 'Mine', speaker: 'Me' },
+    { meetingId: m.id, track: 'me', startMs: 1, endMs: 2, text: 'Mine', speaker: 'me' },
     { meetingId: m.id, track: 'them', startMs: 2, endMs: 3, text: 'First name', speaker: 'Ada', hidden: true },
     { meetingId: m.id, track: 'them', startMs: 3, endMs: 4, text: 'Second name', speaker: 'Bo' },
   ])

@@ -809,5 +809,22 @@
   "Saving {done} of {total}…": "{total} में से {done} सेव हो रही हैं…",
   "Earlier meetings saved.": "पिछली मीटिंग सेव हो गईं।",
   "Choose a folder for your meetings": "अपनी मीटिंग के लिए एक फ़ोल्डर चुनें",
-  "Choose": "चुनें"
+  "Choose": "चुनें",
+  "Correct the transcript": "ट्रांसक्रिप्ट ठीक करें",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "चुनें कि हर लाइन किसने कही, शब्द ठीक करें, या कोई लाइन हटाएँ। जब तक आप सारांश फिर से नहीं बनाते, वह जैसा है वैसा ही रहेगा।",
+  "Save {count} changes": {
+    "one": "{count} बदलाव सेव करें",
+    "other": "{count} बदलाव सेव करें"
+  },
+  "Done": "हो गया",
+  "Their name": "उनका नाम",
+  "Who said this, at {time}": "{time} पर यह किसने कहा",
+  "What was said at {time}": "{time} पर क्या कहा गया",
+  "Someone else…": "कोई और…",
+  "Keep this line": "यह लाइन रखें",
+  "Remove this line": "यह लाइन हटाएँ",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "कुछ बदलाव सेव नहीं हो सके, इसलिए कोई भी सेव नहीं हुआ। देख लें कि हर नाम छोटा हो।",
+  "This meeting is gone.": "यह मीटिंग अब मौजूद नहीं है।",
+  "The transcript can't be corrected while Yogurt is still writing it.": "जब तक Yogurt ट्रांसक्रिप्ट लिख रहा है, तब तक इसे ठीक नहीं किया जा सकता।",
+  "Couldn't save the transcript. Try again.": "ट्रांसक्रिप्ट सेव नहीं हो सका। फिर से कोशिश करें।"
 }

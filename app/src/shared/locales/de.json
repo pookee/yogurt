@@ -821,5 +821,22 @@
   "Saving {done} of {total}…": "{done} von {total} wird gesichert …",
   "Earlier meetings saved.": "Frühere Meetings gesichert.",
   "Choose a folder for your meetings": "Wähle einen Ordner für deine Meetings",
-  "Choose": "Auswählen"
+  "Choose": "Auswählen",
+  "Correct the transcript": "Transkript korrigieren",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Wähle, wer jede Zeile gesagt hat, korrigiere die Wörter oder entferne eine Zeile. Die Zusammenfassung bleibt, wie sie ist, bis du sie neu erstellst.",
+  "Save {count} changes": {
+    "one": "{count} Änderung sichern",
+    "other": "{count} Änderungen sichern"
+  },
+  "Done": "Fertig",
+  "Their name": "Name der Person",
+  "Who said this, at {time}": "Wer hat das bei {time} gesagt",
+  "What was said at {time}": "Was bei {time} gesagt wurde",
+  "Someone else…": "Jemand anderes…",
+  "Keep this line": "Diese Zeile behalten",
+  "Remove this line": "Diese Zeile entfernen",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Einige Änderungen ließen sich nicht sichern, daher wurde keine gesichert. Prüfe, ob jeder Name kurz ist.",
+  "This meeting is gone.": "Dieses Meeting gibt es nicht mehr.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Das Transkript kann nicht korrigiert werden, solange Yogurt es noch schreibt.",
+  "Couldn't save the transcript. Try again.": "Das Transkript ließ sich nicht sichern. Versuch es noch einmal."
 }

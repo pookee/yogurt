@@ -849,5 +849,24 @@
   "Saving {done} of {total}…": "Сохранение: {done} из {total}…",
   "Earlier meetings saved.": "Прошлые встречи сохранены.",
   "Choose a folder for your meetings": "Выберите папку для встреч",
-  "Choose": "Выбрать"
+  "Choose": "Выбрать",
+  "Correct the transcript": "Исправить расшифровку",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Укажите, кто произнёс каждую строку, исправьте слова или удалите строку. Сводка останется как есть, пока вы не создадите её заново.",
+  "Save {count} changes": {
+    "one": "Сохранить {count} изменение",
+    "few": "Сохранить {count} изменения",
+    "many": "Сохранить {count} изменений",
+    "other": "Сохранить {count} изменения"
+  },
+  "Done": "Готово",
+  "Their name": "Имя говорящего",
+  "Who said this, at {time}": "Кто это сказал в {time}",
+  "What was said at {time}": "Что было сказано в {time}",
+  "Someone else…": "Кто-то другой…",
+  "Keep this line": "Оставить эту строку",
+  "Remove this line": "Удалить эту строку",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Некоторые изменения не удалось сохранить, поэтому не сохранено ни одно. Проверьте, что каждое имя короткое.",
+  "This meeting is gone.": "Этой встречи больше нет.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Расшифровку нельзя исправить, пока Yogurt ещё её пишет.",
+  "Couldn't save the transcript. Try again.": "Не удалось сохранить расшифровку. Попробуйте снова."
 }

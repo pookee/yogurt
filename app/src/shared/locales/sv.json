@@ -821,5 +821,22 @@
   "Saving {done} of {total}…": "Sparar {done} av {total} …",
   "Earlier meetings saved.": "Tidigare möten har sparats.",
   "Choose a folder for your meetings": "Välj en mapp för dina möten",
-  "Choose": "Välj"
+  "Choose": "Välj",
+  "Correct the transcript": "Korrigera transkriptionen",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Välj vem som sa varje rad, rätta orden eller ta bort en rad. Sammanfattningen förblir som den är tills du skapar den igen.",
+  "Save {count} changes": {
+    "one": "Spara {count} ändring",
+    "other": "Spara {count} ändringar"
+  },
+  "Done": "Klar",
+  "Their name": "Personens namn",
+  "Who said this, at {time}": "Vem som sa detta, vid {time}",
+  "What was said at {time}": "Vad som sades vid {time}",
+  "Someone else…": "Någon annan…",
+  "Keep this line": "Behåll den här raden",
+  "Remove this line": "Ta bort den här raden",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Vissa ändringar kunde inte sparas, så inga sparades. Kontrollera att varje namn är kort.",
+  "This meeting is gone.": "Det här mötet finns inte längre.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Transkriptionen kan inte korrigeras medan Yogurt fortfarande skriver den.",
+  "Couldn't save the transcript. Try again.": "Det gick inte att spara transkriptionen. Försök igen."
 }

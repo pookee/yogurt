@@ -308,5 +308,9 @@
   "Mute my mic": "Mute my mic",
   "Mic on in Yogurt": "Mic on in Yogurt",
   "Mic mute couldn’t be confirmed.": "Mic mute couldn’t be confirmed.",
-  "Mic off. Yogurt can’t hear call audio.": "Mic off. Yogurt can’t hear call audio."
+  "Mic off. Yogurt can’t hear call audio.": "Mic off. Yogurt can’t hear call audio.",
+  "Save {count} changes": {
+    "one": "Save {count} change",
+    "other": "Save {count} changes"
+  }
 }

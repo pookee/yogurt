@@ -24,9 +24,9 @@ describe('the MCP server', () => {
     expect(tools.filter((t) => t.annotations.readOnlyHint).map((t) => t.name)).toEqual(reading)
     expect(tools.filter((t) => !t.annotations.readOnlyHint).map((t) => t.name)).toEqual(['create_folder', 'rename_folder', 'delete_folder', 'add_to_folder', 'remove_from_folder',
       'accept_folder_suggestion', 'dismiss_folder_suggestion', 'rename_meeting', 'set_attendees', 'link_calendar_event', 'unlink_calendar_event', 'trash_meeting', 'restore_meeting',
-      'set_my_notes', 'set_summary', 'rewrite_summary', 'start_recording', 'pause_recording', 'resume_recording', 'stop_recording', 'set_custom_words', 'set_spoken_language',
+      'set_my_notes', 'set_summary', 'rewrite_summary', 'edit_transcript', 'start_recording', 'pause_recording', 'resume_recording', 'stop_recording', 'set_custom_words', 'set_spoken_language',
       'set_summary_language', 'create_meeting', 'import_meetings'])
-    expect(tools.filter((t) => t.annotations.destructiveHint).map((t) => t.name)).toEqual(['delete_folder', 'set_attendees', 'trash_meeting', 'set_my_notes', 'set_summary', 'rewrite_summary', 'stop_recording', 'set_custom_words'])
+    expect(tools.filter((t) => t.annotations.destructiveHint).map((t) => t.name)).toEqual(['delete_folder', 'set_attendees', 'trash_meeting', 'set_my_notes', 'set_summary', 'rewrite_summary', 'edit_transcript', 'stop_recording', 'set_custom_words'])
     // never anything that deletes for good
     expect(tools.map((t) => t.name).filter((n) => /empty|purge|delete_meeting|delete_audio|forever/.test(n))).toEqual([])
     expect(MCP_TOOLS).toEqual(tools)
@@ -96,7 +96,7 @@ describe('the MCP server', () => {
     const { mcp, older } = setup()
     expect((await call(mcp, 'get_transcript', { id: older.id })).text).toBe('[00:05] Sam Rivera: Can we keep travel flat?\n[01:05] Ann Lee: Travel spend is down a little.\n[01:10] Them: Sure.')
     const lines = await json(mcp, 'get_transcript', { id: older.id, format: 'lines' })
-    expect(lines[0]).toEqual({ start_ms: 5000, end_ms: 7000, speaker: 'Sam Rivera', is_me: true, text: 'Can we keep travel flat?' })
+    expect(lines[0]).toEqual({ line: expect.any(Number), start_ms: 5000, end_ms: 7000, speaker: 'Sam Rivera', is_me: true, text: 'Can we keep travel flat?' })
     expect(lines).toHaveLength(3)
   })
   it('searches every meeting, with the matched words marked', async () => {

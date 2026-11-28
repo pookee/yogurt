@@ -821,5 +821,22 @@
   "Saving {done} of {total}…": "Sine-save ang {done} sa {total}…",
   "Earlier meetings saved.": "Na-save na ang mga nakaraang meeting.",
   "Choose a folder for your meetings": "Pumili ng folder para sa mga meeting mo",
-  "Choose": "Piliin"
+  "Choose": "Piliin",
+  "Correct the transcript": "Itama ang transcript",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Piliin kung sino ang nagsabi ng bawat linya, itama ang mga salita, o mag-alis ng linya. Hindi magbabago ang buod hanggang gawin mo itong muli.",
+  "Save {count} changes": {
+    "one": "I-save ang {count} pagbabago",
+    "other": "I-save ang {count} na pagbabago"
+  },
+  "Done": "Tapos na",
+  "Their name": "Pangalan niya",
+  "Who said this, at {time}": "Sino ang nagsabi nito, sa {time}",
+  "What was said at {time}": "Ang sinabi sa {time}",
+  "Someone else…": "Ibang tao…",
+  "Keep this line": "Panatilihin ang linyang ito",
+  "Remove this line": "Alisin ang linyang ito",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Hindi na-save ang ilang pagbabago, kaya walang na-save. Tiyaking maikli ang bawat pangalan.",
+  "This meeting is gone.": "Wala na ang meeting na ito.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Hindi maitatama ang transcript habang isinusulat pa ito ng Yogurt.",
+  "Couldn't save the transcript. Try again.": "Hindi ma-save ang transcript. Subukan ulit."
 }

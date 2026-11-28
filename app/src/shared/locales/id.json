@@ -779,5 +779,19 @@
   "Saving {done} of {total}…": "Menyimpan {done} dari {total}…",
   "Earlier meetings saved.": "Rapat sebelumnya sudah disimpan.",
   "Choose a folder for your meetings": "Pilih folder untuk rapatmu",
-  "Choose": "Pilih"
+  "Choose": "Pilih",
+  "Correct the transcript": "Koreksi transkrip",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Pilih siapa yang mengucapkan setiap baris, perbaiki kata-katanya, atau hapus baris. Ringkasan tetap seperti semula sampai Anda membuatnya ulang.",
+  "Save {count} changes": "Simpan {count} perubahan",
+  "Done": "Selesai",
+  "Their name": "Namanya",
+  "Who said this, at {time}": "Siapa yang mengucapkan ini, pada {time}",
+  "What was said at {time}": "Yang diucapkan pada {time}",
+  "Someone else…": "Orang lain…",
+  "Keep this line": "Pertahankan baris ini",
+  "Remove this line": "Hapus baris ini",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Beberapa perubahan tidak bisa disimpan, jadi tidak ada yang disimpan. Pastikan setiap nama pendek.",
+  "This meeting is gone.": "Rapat ini sudah tidak ada.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Transkrip tidak bisa dikoreksi selagi Yogurt masih menulisnya.",
+  "Couldn't save the transcript. Try again.": "Tidak bisa menyimpan transkrip. Coba lagi."
 }

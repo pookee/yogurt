@@ -1,4 +1,5 @@
 import { AUDIO_SPEAKER } from '../../shared/audioUpload'
+import { isOwnLine } from '../../shared/ownLine'
 import { REWRITE_NOTE_MAX } from '../../shared/rewriteNote'
 import type { Person, Segment } from '../store'
 import { LOCALES } from '../../shared/i18n'
@@ -44,7 +45,7 @@ export function languageName(code: string | null | undefined): string {
 
 /** "You: …" for the mic, "<Name>: …" for the other side when the call app showed who talked, "Them: …" otherwise */
 export function transcriptText(segments: Segment[]): string {
-  const who = (s: Segment) => (s.speaker === AUDIO_SPEAKER ? 'Audio' : s.track === 'me' ? 'You' : s.speaker || 'Them')
+  const who = (s: Segment) => (s.speaker === AUDIO_SPEAKER ? 'Audio' : isOwnLine(s) ? 'You' : s.speaker || 'Them')
   const turns: Array<{ who: string; text: string }> = []
   for (const s of segments) {
     const w = who(s)

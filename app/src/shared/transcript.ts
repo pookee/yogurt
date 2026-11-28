@@ -1,5 +1,6 @@
 import { AUDIO_SPEAKER } from './audioUpload'
 import { t } from './i18n'
+import { isOwnLine } from './ownLine'
 import type { LiveWord } from './liveWords'
 /** A transcript line as the view needs it */
 type Said = { track: 'me' | 'them'; startMs: number; endMs: number; speaker: string | null; speakerColor?: number }
@@ -123,4 +124,4 @@ export function recentRuns<L extends object, R extends { lines: L[] }>(runs: R[]
   return { runs: out, earlier }
 }
 
-export const transcriptSpeaker = (line: { track: string; speaker?: string | null }): string => line.speaker === AUDIO_SPEAKER ? t('Audio') : line.track === 'me' ? t('You') : line.speaker || t('Them')
+export const transcriptSpeaker = (line: { track: string; speaker?: string | null }): string => line.speaker === AUDIO_SPEAKER ? t('Audio') : isOwnLine(line) ? t('You') : line.speaker || t('Them')

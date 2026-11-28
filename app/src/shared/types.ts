@@ -130,6 +130,8 @@ export type YogurtApi = {
     get(meetingId: string, o?: { hidden?: boolean; last?: number }): Promise<Segment[]>
     /** brings hidden lines back: the ones given, or all of the meeting's */
     restore(meetingId: string, ids?: number[]): Promise<void>
+    /** corrects saved lines: new words, who said it ('me', a name, or null for Them), or remove; all or nothing */
+    edit(meetingId: string, edits: TranscriptEdit[]): Promise<TranscriptEditResult>
     /** each line as it is saved (a me line a couple of seconds after it was said); returns the way to stop listening */
     onSegment(cb: (s: Omit<Segment, 'id'>) => void): () => void
     /** the meeting's saved lines changed (names from the call after it, echo lines shown again): read them again with get */
@@ -423,6 +425,10 @@ export type SearchResult = {
 export type AutoExportState = { on: boolean; folder: string | null; failed: boolean; offerEarlier: boolean }
 export type NoteStatus = 'idle' | 'waiting' | 'writing' | 'done' | 'failed' | 'empty' | 'stopped'
 export type NoteSide = 'mine' | 'enhanced'
+/** One line's correction, by the line's id: its words, who said it ('me', a name, null for Them), or remove */
+export type TranscriptEdit = { id: number; text?: string; speaker?: string | null; remove?: true }
+/** saved; invalid: a bad correction, nothing saved; or why the meeting can't be corrected now */
+export type TranscriptEditResult = 'saved' | 'invalid' | 'missing' | 'recording' | 'transcribing'
 export type NoteSaveResult = { revision: number; status: 'saved' | 'failed'; retained?: boolean; reason?: 'too-long' }
 export type NoteView = {
   meetingId: string; mine: string; enhanced: string | null; edited: boolean; status: NoteStatus; draft: string

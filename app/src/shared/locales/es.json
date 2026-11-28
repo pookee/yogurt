@@ -834,5 +834,23 @@
   "Saving {done} of {total}…": "Guardando {done} de {total}…",
   "Earlier meetings saved.": "Reuniones anteriores guardadas.",
   "Choose a folder for your meetings": "Elige una carpeta para tus reuniones",
-  "Choose": "Elegir"
+  "Choose": "Elegir",
+  "Correct the transcript": "Corregir la transcripción",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Elige quién dijo cada línea, corrige las palabras o quita una línea. El resumen se queda como está hasta que lo vuelvas a generar.",
+  "Save {count} changes": {
+    "one": "Guardar {count} cambio",
+    "many": "Guardar {count} cambios",
+    "other": "Guardar {count} cambios"
+  },
+  "Done": "Listo",
+  "Their name": "Nombre de la persona",
+  "Who said this, at {time}": "Quién dijo esto, en {time}",
+  "What was said at {time}": "Lo que se dijo en {time}",
+  "Someone else…": "Otra persona…",
+  "Keep this line": "Conservar esta línea",
+  "Remove this line": "Quitar esta línea",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Algunos cambios no se pudieron guardar, así que no se guardó ninguno. Comprueba que cada nombre sea corto.",
+  "This meeting is gone.": "Esta reunión ya no existe.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "La transcripción no se puede corregir mientras Yogurt la sigue escribiendo.",
+  "Couldn't save the transcript. Try again.": "No se pudo guardar la transcripción. Inténtalo de nuevo."
 }

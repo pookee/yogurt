@@ -779,5 +779,19 @@
   "Saving {done} of {total}…": "Menyimpan {done} daripada {total}…",
   "Earlier meetings saved.": "Mesyuarat terdahulu telah disimpan.",
   "Choose a folder for your meetings": "Pilih folder untuk mesyuarat anda",
-  "Choose": "Pilih"
+  "Choose": "Pilih",
+  "Correct the transcript": "Betulkan transkrip",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Pilih siapa yang menyebut setiap baris, betulkan perkataan atau alih keluar baris. Ringkasan kekal seperti sedia ada sehingga anda menjananya semula.",
+  "Save {count} changes": "Simpan {count} perubahan",
+  "Done": "Selesai",
+  "Their name": "Namanya",
+  "Who said this, at {time}": "Siapa yang menyebut ini, pada {time}",
+  "What was said at {time}": "Apa yang disebut pada {time}",
+  "Someone else…": "Orang lain…",
+  "Keep this line": "Kekalkan baris ini",
+  "Remove this line": "Alih keluar baris ini",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Sesetengah perubahan tidak dapat disimpan, jadi tiada yang disimpan. Pastikan setiap nama pendek.",
+  "This meeting is gone.": "Mesyuarat ini sudah tiada.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Transkrip tidak boleh dibetulkan semasa Yogurt masih menulisnya.",
+  "Couldn't save the transcript. Try again.": "Tidak dapat menyimpan transkrip. Cuba lagi."
 }

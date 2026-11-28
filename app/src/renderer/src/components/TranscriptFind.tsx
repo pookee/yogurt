@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronDown, ChevronUp, Search, X } from './Icons'
+import { ChevronDown, ChevronUp, Pencil, Search, X } from './Icons'
 import { t } from '../../../shared/i18n'
 import { stepTranscriptMatch, transcriptMatchIndex, transcriptFindScrollTop, type TranscriptMatch } from '../../../shared/transcriptFind'
 import { useLanguage } from '../i18n'
@@ -18,10 +18,12 @@ type Props = {
   onFinding: (finding: boolean) => void
   toolbar?: HTMLElement | null
   onClose?: () => void
+  /** the transcript can be corrected: its button, pressed while correcting */
+  edit?: { on: boolean; toggle: () => void }
 }
 
 /** Search owns its state and paints native text ranges; keystrokes never redraw the transcript. */
-export function TranscriptFind({ lines, list, active, playbackInset, beforeScroll, onFinding, toolbar, onClose }: Props) {
+export function TranscriptFind({ lines, list, active, playbackInset, beforeScroll, onFinding, toolbar, onClose, edit }: Props) {
   useLanguage()
   const countId = useId(), fieldId = useId()
   const [open, setOpen] = useState(false), [query, setQuery] = useState('')
@@ -146,6 +148,7 @@ export function TranscriptFind({ lines, list, active, playbackInset, beforeScrol
       </div>
     </div>
   </div>
+    {edit && <div className="transcript-actions"><button type="button" data-testid="transcript-edit" onClick={edit.toggle} aria-pressed={edit.on} aria-label={t('Correct the transcript')} title={t('Correct the transcript')} className="ghost-btn workspace-icon"><Pencil size={14} aria-hidden="true" /></button></div>}
     {onClose && <div className="transcript-actions"><button data-testid="transcript-close" onClick={onClose} aria-label={t('Hide transcript')} title={t('Hide transcript')} className="ghost-btn workspace-icon"><ChevronDown size={15} aria-hidden="true" /></button></div>}
   </div>
   return active ? toolbar ? createPortal(control, toolbar) : control : null

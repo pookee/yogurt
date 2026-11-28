@@ -838,5 +838,23 @@
   "Saving {done} of {total}…": "Se salvează {done} din {total}…",
   "Earlier meetings saved.": "Întâlnirile anterioare au fost salvate.",
   "Choose a folder for your meetings": "Alegeți un dosar pentru întâlnirile dvs.",
-  "Choose": "Alegeți"
+  "Choose": "Alegeți",
+  "Correct the transcript": "Corectați transcrierea",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Alegeți cine a spus fiecare rând, corectați cuvintele sau eliminați un rând. Rezumatul rămâne neschimbat până când îl generați din nou.",
+  "Save {count} changes": {
+    "one": "Salvați {count} modificare",
+    "few": "Salvați {count} modificări",
+    "other": "Salvați {count} de modificări"
+  },
+  "Done": "Gata",
+  "Their name": "Numele persoanei",
+  "Who said this, at {time}": "Cine a spus asta, la {time}",
+  "What was said at {time}": "Ce s-a spus la {time}",
+  "Someone else…": "Altcineva…",
+  "Keep this line": "Păstrați acest rând",
+  "Remove this line": "Eliminați acest rând",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Unele modificări nu au putut fi salvate, așa că nu a fost salvată niciuna. Verificați ca fiecare nume să fie scurt.",
+  "This meeting is gone.": "Această întâlnire nu mai există.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Transcrierea nu poate fi corectată cât timp Yogurt încă o scrie.",
+  "Couldn't save the transcript. Try again.": "Nu am putut salva transcrierea. Încercați din nou."
 }

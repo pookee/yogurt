@@ -831,5 +831,23 @@
   "Saving {done} of {total}…": "נשמרות {done} מתוך {total}…",
   "Earlier meetings saved.": "הפגישות הקודמות נשמרו.",
   "Choose a folder for your meetings": "בחירת תיקייה לפגישות שלך",
-  "Choose": "בחירה"
+  "Choose": "בחירה",
+  "Correct the transcript": "תיקון התמלול",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "אפשר לבחור מי אמר כל שורה, לתקן את המילים או להסיר שורה. הסיכום נשאר כמו שהוא עד שיוצרים אותו מחדש.",
+  "Save {count} changes": {
+    "one": "שמירת שינוי אחד",
+    "two": "שמירת {count} שינויים",
+    "other": "שמירת {count} שינויים"
+  },
+  "Done": "סיום",
+  "Their name": "שם הדובר",
+  "Who said this, at {time}": "מי אמר את זה, ב־{time}",
+  "What was said at {time}": "מה נאמר ב־{time}",
+  "Someone else…": "מישהו אחר…",
+  "Keep this line": "השארת השורה הזו",
+  "Remove this line": "הסרת השורה הזו",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "לא ניתן היה לשמור חלק מהשינויים, ולכן אף אחד מהם לא נשמר. כדאי לוודא שכל שם קצר.",
+  "This meeting is gone.": "הפגישה הזו כבר לא קיימת.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "אי אפשר לתקן את התמלול כל עוד Yogurt עדיין כותב אותו.",
+  "Couldn't save the transcript. Try again.": "לא ניתן היה לשמור את התמלול. כדאי לנסות שוב."
 }

@@ -779,5 +779,19 @@
   "Saving {done} of {total}…": "กำลังบันทึก {done} จาก {total}…",
   "Earlier meetings saved.": "บันทึกการประชุมก่อนหน้าแล้ว",
   "Choose a folder for your meetings": "เลือกโฟลเดอร์สำหรับการประชุมของคุณ",
-  "Choose": "เลือก"
+  "Choose": "เลือก",
+  "Correct the transcript": "แก้ไขคำถอดความ",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "เลือกว่าใครพูดแต่ละบรรทัด แก้ไขคำ หรือเอาบรรทัดออก สรุปจะยังคงเหมือนเดิมจนกว่าคุณจะสร้างใหม่",
+  "Save {count} changes": "บันทึกการเปลี่ยนแปลง {count} รายการ",
+  "Done": "เสร็จ",
+  "Their name": "ชื่อของผู้พูด",
+  "Who said this, at {time}": "ใครพูดประโยคนี้ เวลา {time}",
+  "What was said at {time}": "สิ่งที่พูดเวลา {time}",
+  "Someone else…": "คนอื่น…",
+  "Keep this line": "เก็บบรรทัดนี้ไว้",
+  "Remove this line": "เอาบรรทัดนี้ออก",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "บันทึกการเปลี่ยนแปลงบางรายการไม่ได้ จึงไม่ได้บันทึกรายการใดเลย ตรวจสอบว่าแต่ละชื่อสั้นพอ",
+  "This meeting is gone.": "การประชุมนี้ไม่มีอยู่แล้ว",
+  "The transcript can't be corrected while Yogurt is still writing it.": "แก้ไขคำถอดความไม่ได้ขณะที่ Yogurt ยังเขียนอยู่",
+  "Couldn't save the transcript. Try again.": "บันทึกคำถอดความไม่ได้ ลองอีกครั้ง"
 }

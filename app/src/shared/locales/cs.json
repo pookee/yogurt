@@ -852,5 +852,24 @@
   "Saving {done} of {total}…": "Ukládání {done} z {total}…",
   "Earlier meetings saved.": "Dřívější schůzky jsou uložené.",
   "Choose a folder for your meetings": "Vyberte složku pro své schůzky",
-  "Choose": "Vybrat"
+  "Choose": "Vybrat",
+  "Correct the transcript": "Opravit přepis",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "U každého řádku vyberte, kdo ho řekl, opravte slova nebo řádek odstraňte. Souhrn zůstane, jak je, dokud ho nevytvoříte znovu.",
+  "Save {count} changes": {
+    "one": "Uložit {count} změnu",
+    "few": "Uložit {count} změny",
+    "many": "Uložit {count} změny",
+    "other": "Uložit {count} změn"
+  },
+  "Done": "Hotovo",
+  "Their name": "Jméno osoby",
+  "Who said this, at {time}": "Kdo to řekl, v {time}",
+  "What was said at {time}": "Co zaznělo v {time}",
+  "Someone else…": "Někdo jiný…",
+  "Keep this line": "Ponechat tento řádek",
+  "Remove this line": "Odstranit tento řádek",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Některé změny se nepodařilo uložit, takže se neuložila žádná. Zkontrolujte, že je každé jméno krátké.",
+  "This meeting is gone.": "Tato schůzka už neexistuje.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Přepis nelze opravit, dokud ho Yogurt ještě píše.",
+  "Couldn't save the transcript. Try again.": "Přepis se nepodařilo uložit. Zkuste to znovu."
 }

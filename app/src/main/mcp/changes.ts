@@ -4,6 +4,7 @@ import { REWRITE_NOTE_MAX } from '../../shared/rewriteNote'
 import { NOTES_MAX } from '../notes'
 import { TITLE_MAX, PEOPLE_MAX } from '../meeting'
 import { Refusal, day, list, oneOf, people, str, type Args } from './args'
+import { EDITS_MAX, LINE_MAX } from '../transcriptEdits'
 import type { Ctx, SaveOutcome, Tool } from './server'
 
 /**
@@ -41,6 +42,12 @@ export const changeTools: Tool[] = [
     { id, markdown: { type: 'string' } }, ['id', 'markdown'], true),
   tool('rewrite_summary', "Has Yogurt write a meeting's summary again from its transcript and notes, like its Write again button, optionally with an instruction (\"shorter\", \"focus on decisions\"). It replaces the summary there is, and takes a while: get_meeting shows it once done.",
     { id, instruction: { type: 'string', description: `At most ${REWRITE_NOTE_MAX} characters` } }, ['id'], true),
+  tool('edit_transcript', `Corrects a meeting's transcript, all or nothing: a line's words, who said it, or the line removed. Lines are named by their line id (get_transcript, format "lines"). speaker: "me" (or the person's own name) for the person using Yogurt, anyone else's name (someone in the room, or on the call), or "" for the call's unnamed side. In a room everyone is heard on the one microphone, so this is how the other voices get their names. To join lines, put the words on the first and remove the others. At most ${EDITS_MAX} changes, each line's words at most ${LINE_MAX} characters. The summary stays as it is: rewrite_summary writes it again from the corrected transcript.`,
+    { id, changes: { type: 'array', description: `At most ${EDITS_MAX}`, items: { type: 'object', properties: {
+      line: { type: 'number', description: 'The line id, from get_transcript (format "lines")' },
+      text: { type: 'string', description: 'The words the line should say' },
+      speaker: { type: 'string', description: '"me", a name, or "" for the unnamed side of the call' },
+      remove: { type: 'boolean', description: 'true: the line goes' } }, required: ['line'] } } }, ['id', 'changes'], true),
   tool('start_recording', "Starts taking notes of a call now: Yogurt records the microphone and the call's sound on this computer and transcribes it. Optional title, or event_id (from upcoming_meetings) to take notes for that calendar event. Only one recording at a time. The person should have asked for it: everyone in the call should know they are recorded.",
     { title: { type: 'string', description: 'At most 200 characters' }, event_id: { type: 'string' } }),
   tool('pause_recording', 'Pauses the recording (id: the meeting recording now, the one recording when left out).', { id }),
@@ -176,6 +183,25 @@ export function changeHandlers({ d, meetingOf, folderOf, summary, log }: Ctx): R
       if (d.app.rewriteSummary(m.id, instruction) === 'busy') throw new Refusal('Yogurt is still working on this meeting (its transcript or summary). Try again once it is done.')
       return d.app.notesReady() ? 'Yogurt is writing the summary again. get_meeting shows it once done, usually within a minute or two.'
         : "Yogurt will write the summary once its notes model has downloaded."
+    },
+    async edit_transcript(a) {
+      const m = meetingOf(a.id)
+      const changes = list(a, 'changes', { max: EDITS_MAX, required: true })!
+      const edits = changes.map((c) => {
+        if (!c || typeof c !== 'object') throw new Refusal('Each change is an object with a line id, from get_transcript (format "lines").')
+        const { line, text, speaker, remove } = c as Record<string, unknown>
+        return { id: line, ...(text === undefined ? {} : { text }), ...(speaker === undefined ? {} : { speaker }), ...(remove === true ? { remove } : {}) }
+      })
+      const known = new Set(s.segments(m.id).map((l) => l.id))
+      const stray = edits.find((e) => !known.has(e.id as number))
+      if (stray) throw new Refusal(`No line ${JSON.stringify(stray.id ?? null)} in that meeting's transcript. get_transcript (format "lines") gives each line's id.`)
+      const r = d.app.editTranscript(m.id, edits)
+      if (r === 'recording') throw new Refusal('That meeting is recording. Its transcript can be corrected once it stops.')
+      if (r === 'transcribing') throw new Refusal('Yogurt is still writing that transcript. Try again once it is done.')
+      if (r === 'missing') throw new Refusal('That meeting is gone.')
+      if (r === 'invalid') throw new Refusal(`Some change can't be saved, so none were: each needs words (at most ${LINE_MAX} characters), a speaker ("me", a name of at most 6 words, or ""), or remove: true, and each line once.`)
+      log(`edit_transcript changed ${m.id}`)
+      return ok({ id: m.id, lines: s.segments(m.id).length })
     },
     async start_recording(a) {
       const title = str(a, 'title', { max: TITLE_MAX })

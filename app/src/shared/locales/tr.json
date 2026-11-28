@@ -809,5 +809,22 @@
   "Saving {done} of {total}…": "{total} toplantıdan {done} tanesi kaydediliyor…",
   "Earlier meetings saved.": "Önceki toplantılar kaydedildi.",
   "Choose a folder for your meetings": "Toplantılarınız için bir klasör seçin",
-  "Choose": "Seç"
+  "Choose": "Seç",
+  "Correct the transcript": "Transkripti düzelt",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Her satırı kimin söylediğini seçin, kelimeleri düzeltin veya bir satırı kaldırın. Özet, siz yeniden oluşturana kadar olduğu gibi kalır.",
+  "Save {count} changes": {
+    "one": "{count} değişikliği kaydet",
+    "other": "{count} değişikliği kaydet"
+  },
+  "Done": "Bitti",
+  "Their name": "Kişinin adı",
+  "Who said this, at {time}": "{time} anında bunu kim söyledi",
+  "What was said at {time}": "{time} anında söylenenler",
+  "Someone else…": "Başka biri…",
+  "Keep this line": "Bu satırı tut",
+  "Remove this line": "Bu satırı kaldır",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Bazı değişiklikler kaydedilemediği için hiçbiri kaydedilmedi. Her adın kısa olduğundan emin olun.",
+  "This meeting is gone.": "Bu toplantı artık yok.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Yogurt hâlâ yazarken transkript düzeltilemez.",
+  "Couldn't save the transcript. Try again.": "Transkript kaydedilemedi. Yeniden deneyin."
 }

@@ -5,7 +5,9 @@ it('assigns named speakers in first appearance order, keeping repeats and unknow
   const order = speakerOrder([], [null, '', 'Ada', 'Bo', 'Ada', 'Cy', 'Dee', 'Eli', 'Fay', 'Gia', 'Hal'])
   expect(order).toEqual(['Ada', 'Bo', 'Cy', 'Dee', 'Eli', 'Fay', 'Gia', 'Hal'])
   expect(order.map(name => speakerColor('them', name, order))).toEqual([0, 1, 2, 3, 4, 5, 6, 0])
-  expect(speakerColor('me', 'Ada', order)).toBeUndefined()
+  // the person's own lines stay neutral; a mic line given to someone in the room takes that name's colour
+  expect(speakerColor('me', 'me', order)).toBeUndefined()
+  expect(speakerColor('me', 'Ada', order)).toBe(0)
   expect(speakerColor('them', null, order)).toBeUndefined()
   expect(speakerColor('them', 'Unknown', order)).toBeUndefined()
 })

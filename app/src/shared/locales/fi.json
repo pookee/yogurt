@@ -827,5 +827,22 @@
   "Saving {done} of {total}…": "Tallennetaan {done}/{total}…",
   "Earlier meetings saved.": "Aiemmat kokoukset tallennettu.",
   "Choose a folder for your meetings": "Valitse kansio kokouksillesi",
-  "Choose": "Valitse"
+  "Choose": "Valitse",
+  "Correct the transcript": "Korjaa litterointi",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Valitse jokaiselle riville puhuja, korjaa sanat tai poista rivi. Yhteenveto pysyy ennallaan, kunnes luot sen uudelleen.",
+  "Save {count} changes": {
+    "one": "Tallenna {count} muutos",
+    "other": "Tallenna {count} muutosta"
+  },
+  "Done": "Valmis",
+  "Their name": "Henkilön nimi",
+  "Who said this, at {time}": "Kuka sanoi tämän, kohdassa {time}",
+  "What was said at {time}": "Mitä sanottiin kohdassa {time}",
+  "Someone else…": "Joku muu…",
+  "Keep this line": "Säilytä tämä rivi",
+  "Remove this line": "Poista tämä rivi",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Joitakin muutoksia ei voitu tallentaa, joten mitään ei tallennettu. Tarkista, että jokainen nimi on lyhyt.",
+  "This meeting is gone.": "Tätä kokousta ei enää ole.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Litterointia ei voi korjata, kun Yogurt kirjoittaa sitä vielä.",
+  "Couldn't save the transcript. Try again.": "Litterointia ei voitu tallentaa. Yritä uudelleen."
 }

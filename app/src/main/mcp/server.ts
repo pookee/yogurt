@@ -1,7 +1,8 @@
 import { AUDIO_SPEAKER } from '../../shared/audioUpload'
 import type { ContextChip } from '../../shared/askContext'
 import { toMarkdownFile } from '../../shared/exportNotes'
-import type { LibrarySource, StartResult } from '../../shared/types'
+import type { LibrarySource, StartResult, TranscriptEditResult } from '../../shared/types'
+import { isOwnLine } from '../../shared/ownLine'
 import type { CalEvent, CalendarStatus } from '../calendar'
 import type { Meeting, Person, Store } from '../store'
 import { Refusal, str, list, oneOf, day, type Args } from './args'
@@ -37,6 +38,8 @@ export type McpApp = {
   restore(id: string): boolean
   setMyNotes(id: string, md: string): SaveOutcome
   setSummary(id: string, md: string): SaveOutcome
+  /** the transcript's Save: corrections checked, then saved all or nothing */
+  editTranscript(id: string, edits: unknown): TranscriptEditResult
   /** "Write again", with the person's instruction if any */
   rewriteSummary(id: string, instruction: string): 'queued' | 'busy'
   notesReady(): boolean
@@ -83,7 +86,7 @@ const readTools = (platform: string): Tool[] => [
     inputSchema: { type: 'object', properties: { query: { type: 'string' }, folder: inFolder, person, limit: { type: 'number', description: 'Most to return (default 20, at most 100)' }, before: { type: 'string', description: 'Only meetings that started before this ISO time, to page back' } } } },
   { name: 'get_meeting', description: "One meeting: its details, its attendees with their emails, the calendar event it is linked to (calendar_event: title, start, end, calendar; null when none), the folder Yogurt suggests for it (suggested_folder, null when none), the notes the person typed (myNotes) and Yogurt's written summary (Markdown).",
     inputSchema: { type: 'object', properties: { id: idArg }, required: ['id'] } },
-  { name: 'get_transcript', description: 'What was said in a meeting, line by line with who said it. format "text" (default): "[mm:ss] Name: words" lines. format "lines": JSON with start_ms, end_ms, speaker, is_me and text. "Them" is the other side of the call when the call app gave no name.',
+  { name: 'get_transcript', description: 'What was said in a meeting, line by line with who said it. format "text" (default): "[mm:ss] Name: words" lines. format "lines": JSON with line (its id, for edit_transcript), start_ms, end_ms, speaker, is_me and text. "Them" is the other side of the call when the call app gave no name. In a room, everyone is heard on the one microphone, so the person\'s name heads every line until the transcript is corrected (edit_transcript).',
     inputSchema: { type: 'object', properties: { id: idArg, format: { type: 'string', enum: ['text', 'lines'] } }, required: ['id'] } },
   { name: 'search', description: 'Finds words across every meeting (titles, transcripts, notes): meeting id, title, start and a snippet with the matched words in **bold**. Optional person keeps only meetings with them.',
     inputSchema: { type: 'object', properties: { query: { type: 'string' }, folder: inFolder, person, limit: { type: 'number', description: 'Most meetings to return (default 20, at most 100)' } }, required: ['query'] } },
@@ -172,7 +175,7 @@ export function createMcp(d: McpDeps): Mcp {
     const f = s.state === 'pending' && s.folderId ? d.store.folder(s.folderId) : undefined
     return f ? { id: f.id, name: f.name } : null
   }
-  const who = (speaker: string | null, track: Track) => (speaker === AUDIO_SPEAKER ? 'Audio' : track === 'me' || speaker === 'me' ? d.me() || 'You' : speaker || 'Them')
+  const who = (speaker: string | null, track: Track) => (speaker === AUDIO_SPEAKER ? 'Audio' : isOwnLine({ track, speaker }) ? d.me() || 'You' : speaker || 'Them')
   const events = (r: { status: CalendarStatus; events: CalEvent[] }) => {
     if (!r.events.length && r.status !== 'granted') {
       return r.status === 'unsupported' ? 'Yogurt has no calendar on this computer. The person can add a calendar link in Yogurt: Settings, Calendars.'
@@ -213,7 +216,7 @@ export function createMcp(d: McpDeps): Mcp {
     async get_transcript(a) {
       const m = meetingOf(a.id)
       const lines = d.store.segments(m.id)
-      if (a.format === 'lines') return JSON.stringify(lines.map((s) => ({ start_ms: s.startMs, end_ms: s.endMs, speaker: who(s.speaker, s.track), is_me: s.track === 'me', text: s.text })), null, 2)
+      if (a.format === 'lines') return JSON.stringify(lines.map((s) => ({ line: s.id, start_ms: s.startMs, end_ms: s.endMs, speaker: who(s.speaker, s.track), is_me: isOwnLine(s), text: s.text })), null, 2)
       return lines.map((s) => `[${clock(s.startMs)}] ${who(s.speaker, s.track)}: ${s.text}`).join('\n') || 'Nothing was transcribed in this meeting.'
     },
     async search(a) {

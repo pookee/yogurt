@@ -779,5 +779,19 @@
   "Saving {done} of {total}…": "{total} 件中 {done} 件を保存中…",
   "Earlier meetings saved.": "これまでのミーティングを保存しました。",
   "Choose a folder for your meetings": "ミーティングを保存するフォルダを選んでください",
-  "Choose": "選択"
+  "Choose": "選択",
+  "Correct the transcript": "文字起こしを修正",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "各行の話者を選んだり、言葉を直したり、行を削除したりできます。要約は作り直すまでそのままです。",
+  "Save {count} changes": "{count}件の変更を保存",
+  "Done": "完了",
+  "Their name": "話者の名前",
+  "Who said this, at {time}": "{time}の発言者",
+  "What was said at {time}": "{time}の発言内容",
+  "Someone else…": "ほかの人…",
+  "Keep this line": "この行を残す",
+  "Remove this line": "この行を削除",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "一部の変更を保存できなかったため、どの変更も保存されていません。各名前が短いか確認してください。",
+  "This meeting is gone.": "このミーティングはもうありません。",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Yogurtが書いている間は文字起こしを修正できません。",
+  "Couldn't save the transcript. Try again.": "文字起こしを保存できませんでした。もう一度お試しください。"
 }

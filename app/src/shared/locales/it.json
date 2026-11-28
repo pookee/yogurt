@@ -840,5 +840,23 @@
   "Saving {done} of {total}…": "Salvataggio di {done} su {total}…",
   "Earlier meetings saved.": "Riunioni precedenti salvate.",
   "Choose a folder for your meetings": "Scegli una cartella per le tue riunioni",
-  "Choose": "Scegli"
+  "Choose": "Scegli",
+  "Correct the transcript": "Correggi la trascrizione",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Scegli chi ha detto ogni riga, correggi le parole o rimuovi una riga. Il riepilogo resta com’è finché non lo rigeneri.",
+  "Save {count} changes": {
+    "one": "Salva {count} modifica",
+    "many": "Salva {count} modifiche",
+    "other": "Salva {count} modifiche"
+  },
+  "Done": "Fine",
+  "Their name": "Nome della persona",
+  "Who said this, at {time}": "Chi ha detto questo, a {time}",
+  "What was said at {time}": "Cosa è stato detto a {time}",
+  "Someone else…": "Qualcun altro…",
+  "Keep this line": "Mantieni questa riga",
+  "Remove this line": "Rimuovi questa riga",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Impossibile salvare alcune modifiche, quindi non ne è stata salvata nessuna. Controlla che ogni nome sia breve.",
+  "This meeting is gone.": "Questa riunione non esiste più.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "La trascrizione non può essere corretta mentre Yogurt la sta ancora scrivendo.",
+  "Couldn't save the transcript. Try again.": "Impossibile salvare la trascrizione. Riprova."
 }

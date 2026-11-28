@@ -3,6 +3,7 @@ import { TranscriptionNotice, type TranscriptNotice } from './Transcription'
 import {transcriptReplacement} from '../../../shared/transcriptReplacement'
 import { citationTargetIndex } from '../../../shared/citations'
 import { SPEAKER_COLORS } from '../../../shared/speakerColors'
+import { isOwnLine } from '../../../shared/ownLine'
 import { ScrollFade } from './ScrollFade'
 import { Loading } from './Loading'
 import { useLoadingState } from '../useLoadingState'
@@ -13,6 +14,7 @@ import { t } from '../../../shared/i18n'
 import { useLanguage } from '../i18n'
 import { transcriptRowKey, transcriptSpeaker, bubbles, clock, echoRuns, lineAt, recentRuns, stableKeys, turns, withLive, type LiveSaid } from '../../../shared/transcript'
 import { TranscriptFind } from './TranscriptFind'
+import { TranscriptEditor } from './TranscriptEditor'
 import { Player, type PlayerHandle } from './Player'
 import { attachPlayerVisibility } from '../playerVisibility'
 import { rememberedScroll, useScrollMemory } from '../useScrollMemory'
@@ -217,6 +219,12 @@ export function Transcript({ id, notice, processing=false, replacing=false, reco
   }, [id, recording, processing])
   const player = useRef<PlayerHandle>(null)
   const playable = !processing && tracks.length > 0
+  // correcting the transcript (who said what, the words): once it is written, never while lines still come
+  const [editing, setEditing] = useState(false)
+  const saved = useMemo(() => lines.filter((l): l is Line & { id: number } => !l.hidden && typeof l.id === 'number' && l.id > 0), [lines])
+  const canEdit = loaded && !failed && !recording && !processing && !replacing && saved.length > 0
+  useEffect(() => { setEditing(false) }, [id])
+  useEffect(() => { if (!canEdit) setEditing(false) }, [canEdit])
   const playbackDock = useRef<HTMLDivElement>(null)
   const [playbackInset, setPlaybackInset] = useState(0)
   const visibility = useRef<ReturnType<typeof attachPlayerVisibility> | null>(null)
@@ -398,8 +406,10 @@ export function Transcript({ id, notice, processing=false, replacing=false, reco
   return (
     <Surface style={{ '--playback-inset': `${playbackInset}px` } as CSSProperties} data-testid="transcript-panel" aria-label={t('Transcript')} onKeyDown={(e) => { if (!inline && e.key === 'Escape') { e.stopPropagation(); onClose?.() } }}
       className={inline ? 'transcript-inline' : 'chat-in pointer-events-auto absolute inset-x-0 bottom-1 z-20 mx-auto flex h-[min(44vh,480px)] w-[min(720px,calc(100%-48px))] flex-col rounded-xl border border-line bg-float shadow-[var(--shadow)]'}>
-      <TranscriptFind key={id} lines={lines} list={list} active={active} playbackInset={playbackInset} beforeScroll={() => visibility.current?.programmatic()} onFinding={find} toolbar={toolbar} onClose={!inline ? onClose : undefined} />
-      <div className="transcript-scroll-wrap relative flex min-h-0 flex-1 flex-col">
+      <TranscriptFind key={id} lines={lines} list={list} active={active} playbackInset={playbackInset} beforeScroll={() => visibility.current?.programmatic()} onFinding={find} toolbar={toolbar} onClose={!inline ? onClose : undefined}
+        edit={canEdit ? { on: editing, toggle: () => setEditing((on) => !on) } : undefined} />
+      {editing && <TranscriptEditor key={id} id={id} lines={saved} onDone={() => setEditing(false)} />}
+      <div className="transcript-scroll-wrap relative flex min-h-0 flex-1 flex-col" hidden={editing}>
         <ScrollFade enabled={active && loaded}><ol id="transcript-lines" data-loaded={loaded} data-loading-phase={loadingPhase} data-testid="transcript" data-replacing={replacing&&processing} ref={list} onScroll={onScroll} onWheel={theirs} onTouchStart={theirs} onPointerDown={theirs} onKeyDownCapture={theirs} onKeyDown={onKeyDown} className="loading-content transcript-loading-content flex flex-1 flex-col gap-2 overflow-y-auto px-4 pb-4 pt-2 text-sm leading-[1.55]">
           {!empty && noticeContent && <li className="transcription-notice-slot">{noticeContent}</li>}
           {processing&&!notice&&!replacing&&timeline.length===0&&<li className="transcription-placeholder" aria-hidden="true"><p className="turn-head"><span className="loading-bar" style={{width:42}}/></p><p className="bubble bubble-them"><span className="loading-bar" style={{width:180}}/></p></li>}
@@ -415,7 +425,7 @@ export function Transcript({ id, notice, processing=false, replacing=false, reco
           {drawn.earlier > 0 && <li className="flex justify-center"><button data-testid="transcript-earlier" onClick={() => { visibility.current?.programmatic(); stick.current = false; setShowAll(true) }} className="ghost-btn">{t('Show earlier lines')}</button></li>}
           {drawn.runs.map(run => <Fragment key={run.rowKey}>
             {turns(run.lines).map((turn, i, groups) => {
-            const me = turn[0].track === 'me', first = turn[0]
+            const me = isOwnLine(turn[0]), first = turn[0]
             const color = me || !('speakerColor' in first) ? undefined : first.speakerColor
             // a name comes with the first final line; until then its place is kept, so nothing moves when it shows
             const named = turn.some((x) => !('live' in x))
@@ -455,7 +465,7 @@ export function Transcript({ id, notice, processing=false, replacing=false, reco
           </button>
         )}
       </div>
-      {active && playable && <div ref={playbackDock} className="transcript-player-dock"><Player ref={player} id={id} tracks={tracks} openTranscript={drawn.runs.length ? () => {
+      {active && playable && !editing && <div ref={playbackDock} className="transcript-player-dock"><Player ref={player} id={id} tracks={tracks} openTranscript={drawn.runs.length ? () => {
         const row = rowOf(drawn.runs[0].k)
         visibility.current?.programmatic()
         row?.focus({ preventScroll: true })

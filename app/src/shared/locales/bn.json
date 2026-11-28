@@ -809,5 +809,22 @@
   "Saving {done} of {total}…": "{total}টির মধ্যে {done}টি সেভ হচ্ছে…",
   "Earlier meetings saved.": "আগের মিটিংগুলো সেভ হয়েছে।",
   "Choose a folder for your meetings": "আপনার মিটিংয়ের জন্য একটি ফোল্ডার বেছে নিন",
-  "Choose": "বেছে নিন"
+  "Choose": "বেছে নিন",
+  "Correct the transcript": "ট্রান্সক্রিপ্ট সংশোধন করুন",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "প্রতিটি লাইন কে বলেছেন তা বেছে নিন, শব্দ ঠিক করুন, অথবা কোনো লাইন সরান। আপনি আবার তৈরি না করা পর্যন্ত সারাংশ যেমন আছে তেমনই থাকবে।",
+  "Save {count} changes": {
+    "one": "{count}টি পরিবর্তন সেভ করুন",
+    "other": "{count}টি পরিবর্তন সেভ করুন"
+  },
+  "Done": "হয়ে গেছে",
+  "Their name": "তাঁর নাম",
+  "Who said this, at {time}": "{time}-এ এটি কে বলেছেন",
+  "What was said at {time}": "{time}-এ যা বলা হয়েছে",
+  "Someone else…": "অন্য কেউ…",
+  "Keep this line": "এই লাইনটি রাখুন",
+  "Remove this line": "এই লাইনটি সরান",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "কিছু পরিবর্তন সেভ করা যায়নি, তাই কোনোটিই সেভ হয়নি। প্রতিটি নাম ছোট কিনা দেখে নিন।",
+  "This meeting is gone.": "এই মিটিংটি আর নেই।",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Yogurt লেখা শেষ না করা পর্যন্ত ট্রান্সক্রিপ্ট সংশোধন করা যাবে না।",
+  "Couldn't save the transcript. Try again.": "ট্রান্সক্রিপ্ট সেভ করা যায়নি। আবার চেষ্টা করুন।"
 }

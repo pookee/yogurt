@@ -1,5 +1,6 @@
 import { AUDIO_SPEAKER } from './audioUpload'
 import { FOLDER_COLORS } from './folderAppearance'
+import { isOwnLine } from './ownLine'
 
 export const SPEAKER_COLORS = Object.keys(FOLDER_COLORS).filter(color => color !== 'default')
 
@@ -9,6 +10,6 @@ export function speakerOrder(previous: readonly string[], names: readonly (strin
 }
 
 export function speakerColor(track: string, name: string | null | undefined, order: readonly string[]): number | undefined {
-  const index = track === 'them' && name && name !== AUDIO_SPEAKER ? order.indexOf(name) : -1
+  const index = name && name !== AUDIO_SPEAKER && !isOwnLine({ track, speaker: name }) ? order.indexOf(name) : -1
   return index < 0 ? undefined : index % SPEAKER_COLORS.length
 }

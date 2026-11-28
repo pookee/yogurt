@@ -824,5 +824,22 @@
   "Saving {done} of {total}…": "Αποθήκευση {done} από {total}…",
   "Earlier meetings saved.": "Οι προηγούμενες συσκέψεις αποθηκεύτηκαν.",
   "Choose a folder for your meetings": "Επιλέξτε φάκελο για τις συσκέψεις σας",
-  "Choose": "Επιλογή"
+  "Choose": "Επιλογή",
+  "Correct the transcript": "Διόρθωση απομαγνητοφώνησης",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Επιλέξτε ποιος είπε κάθε γραμμή, διορθώστε τις λέξεις ή αφαιρέστε μια γραμμή. Η σύνοψη μένει ως έχει μέχρι να τη δημιουργήσετε ξανά.",
+  "Save {count} changes": {
+    "one": "Αποθήκευση {count} αλλαγής",
+    "other": "Αποθήκευση {count} αλλαγών"
+  },
+  "Done": "Τέλος",
+  "Their name": "Όνομα ατόμου",
+  "Who said this, at {time}": "Ποιος το είπε, στο {time}",
+  "What was said at {time}": "Τι ειπώθηκε στο {time}",
+  "Someone else…": "Κάποιος άλλος…",
+  "Keep this line": "Διατήρηση αυτής της γραμμής",
+  "Remove this line": "Αφαίρεση αυτής της γραμμής",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Δεν ήταν δυνατή η αποθήκευση ορισμένων αλλαγών, οπότε δεν αποθηκεύτηκε καμία. Ελέγξτε ότι κάθε όνομα είναι σύντομο.",
+  "This meeting is gone.": "Αυτή η σύσκεψη δεν υπάρχει πια.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Η απομαγνητοφώνηση δεν μπορεί να διορθωθεί όσο το Yogurt τη γράφει ακόμα.",
+  "Couldn't save the transcript. Try again.": "Δεν ήταν δυνατή η αποθήκευση της απομαγνητοφώνησης. Δοκιμάστε ξανά."
 }

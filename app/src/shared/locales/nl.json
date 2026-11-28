@@ -821,5 +821,22 @@
   "Saving {done} of {total}…": "{done} van {total} bewaren…",
   "Earlier meetings saved.": "Eerdere meetings bewaard.",
   "Choose a folder for your meetings": "Kies een map voor je meetings",
-  "Choose": "Kiezen"
+  "Choose": "Kiezen",
+  "Correct the transcript": "Transcript corrigeren",
+  "Pick who said each line, fix the words, or remove a line. The summary stays as it is until you write it again.": "Kies wie elke regel zei, verbeter de woorden of verwijder een regel. De samenvatting blijft zoals ze is totdat je haar opnieuw maakt.",
+  "Save {count} changes": {
+    "one": "{count} wijziging bewaren",
+    "other": "{count} wijzigingen bewaren"
+  },
+  "Done": "Klaar",
+  "Their name": "Naam van de persoon",
+  "Who said this, at {time}": "Wie zei dit, op {time}",
+  "What was said at {time}": "Wat er op {time} werd gezegd",
+  "Someone else…": "Iemand anders…",
+  "Keep this line": "Deze regel behouden",
+  "Remove this line": "Deze regel verwijderen",
+  "Some changes couldn't be saved, so none were. Check that each name is short.": "Sommige wijzigingen konden niet worden bewaard, dus is er geen enkele bewaard. Controleer of elke naam kort is.",
+  "This meeting is gone.": "Deze meeting bestaat niet meer.",
+  "The transcript can't be corrected while Yogurt is still writing it.": "Het transcript kan niet worden gecorrigeerd terwijl Yogurt het nog schrijft.",
+  "Couldn't save the transcript. Try again.": "Kan het transcript niet bewaren. Probeer het opnieuw."
 }
